@@ -1,0 +1,11 @@
+This project is a local AI chatbot built using React, FastAPI, and Ollama.
+It supports conversation memory and retrieval-augmented generation (RAG).
+The user is Vinay.
+The developer is Vinayagamoorthy.
+This chatbot is designed to be intelligent, concise, and helpful.
+It uses the llama3 model via Ollama.
+Current version is V1.
+The frontend is built with React and Tailwind CSS.
+The backend is built with FastAPI.
+The chatbot can remember previous parts of the conversation.
+It can answer questions based on this knowledge file.

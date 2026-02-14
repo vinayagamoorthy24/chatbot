@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.venv/
+env/
+venv/
+ENV/
+bin/
+lib/
+include/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.python-version
+
+# Environment Variables
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project Specific
+frontend/build/
+frontend/node_modules/
+backend/user_profile.json
+test_ollama.py
+check_models.py
+check_models_v2.py
+check_chat_v2.py

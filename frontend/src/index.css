@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Common Variables */
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --accent-primary: #6366f1;
+  /* Neon but used sparingly */
+  --accent-muted: #4f46e5;
+  --user-bubble-bg: #2e294e;
+  /* Muted deep purple/grey */
+  --user-bubble-text: #ffffff;
+
+  /* Dark Mode (Default) */
+  --bg-main: #0b0e14;
+  --bg-sidebar: #000000;
+  --bg-header: rgba(11, 14, 20, 0.8);
+  --bg-card: #161b22;
+  --bg-input: #1f2937;
+  --border-color: #21262d;
+  --text-main: #e6edf3;
+  --text-muted: #8b949e;
+  --text-inverse: #ffffff;
+
+  /* Settings Specific (Dark) */
+  --settings-bg: #0d1117;
+  --settings-sidebar: #161b22;
+  --settings-item-bg: #1f2937;
+  --settings-item-hover: #30363d;
+}
+
+.light-mode {
+  /* Light Mode Overrides */
+  --bg-main: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.8);
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --border-color: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+
+  /* Settings Specific (Light) */
+  --settings-bg: #ffffff;
+  --settings-sidebar: #f1f5f9;
+  --settings-item-bg: #f8fafc;
+  --settings-item-hover: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 9999px;
+}
+
+/* Glass Morphism */
+.glass-morphism {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-color: var(--border-color);
+}
+
+/* Bot Message specific - stay dark in light mode or change? Let's make it softer in light mode */
+.light-mode .bot-bubble {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.light-mode .user-bubble {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* Animations */
+.animate-in {
+  animation-duration: 200ms;
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.zoom-in-95 {
+  animation-name: zoomIn95;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.typing-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  background-color: var(--text-muted);
+  border-radius: 9999px;
+  display: inline-block;
+  margin: 0 0.125rem;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+@keyframes typing {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.main-chat-container {
+  /* Keep the original dark color as a fallback while the image loads */
+  background-color: #0b0f19;
+
+  /* The new gradient image */
+  background-image: url('./background-gradient.png');
+
+  /* Ensures the glow stays centered */
+  background-position: center center;
+
+  /* Ensures the image covers the whole area without distorting */
+  background-size: cover;
+
+  /* Prevents tiling */
+  background-repeat: no-repeat;
+
+  /* Keep the gradient static for a sense of depth */
+  background-attachment: fixed;
+}
